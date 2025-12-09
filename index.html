@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Helooo!!!</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .start-screen {
+        text-align: center;
+        animation: fadeIn 1s;
+      }
+
+      .start-btn {
+        background: white;
+        border: none;
+        padding: 20px 40px;
+        font-size: 1.5em;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s;
+      }
+
+      .start-btn:active {
+        transform: scale(0.95);
+      }
+
+      .container {
+        text-align: center;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 2.5em;
+        color: white;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        animation: bounce 2s infinite;
+      }
+
+      .name {
+        font-size: 3em;
+        color: #ffd700;
+        margin: 20px 0;
+        text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.5);
+        animation: glow 2s infinite;
+      }
+
+      .cake {
+        font-size: 8em;
+        cursor: pointer;
+        display: inline-block;
+        transition: transform 0.3s;
+        margin: 30px 0;
+        filter: grayscale(100%);
+      }
+
+      .cake.lit {
+        filter: grayscale(0%);
+        animation: shake 0.5s;
+      }
+
+      .cake:active {
+        transform: scale(0.9);
+      }
+
+      .message {
+        font-size: 1.3em;
+        color: white;
+        margin: 20px;
+        text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .wish {
+        font-size: 1.8em;
+        color: white;
+        margin-top: 30px;
+        animation: fadeIn 1s;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .balloon {
+        position: fixed;
+        font-size: 3em;
+        animation: float-up 4s ease-out forwards;
+        pointer-events: none;
+      }
+
+      .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        position: absolute;
+        animation: fall 3s linear;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          text-shadow: 3px 3px 15px rgba(255, 215, 0, 0.5);
+        }
+        50% {
+          text-shadow: 3px 3px 30px rgba(255, 215, 0, 1);
+        }
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        25% {
+          transform: rotate(-5deg);
+        }
+        75% {
+          transform: rotate(5deg);
+        }
+      }
+
+      @keyframes float-up {
+        to {
+          transform: translateY(-110vh);
+          opacity: 0;
+        }
+      }
+
+      .music-icon {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        font-size: 2em;
+        cursor: pointer;
+        background: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="start-screen" id="startScreen">
+      <button class="start-btn" onclick="startCelebration()">🎁 Open 🎁</button>
+    </div>
+
+    <div class="container hidden" id="mainContent">
+      <h1>🎉 Happy Birthday 🎉</h1>
+
+      <div class="name">Ashika</div>
+
+      <div class="cake" id="cake" onclick="blowCake()">🎂</div>
+
+      <div class="message" id="tapMessage">Tap the cake! 🎈</div>
+
+      <div class="wish hidden" id="wish">
+        ✨ Wish you a very happy birthday ✨<br />
+        🎊 Enjoy your day! 🎊
+      </div>
+    </div>
+
+    <!-- <div class="music-icon hidden" id="musicIcon" onclick="toggleMusic()"> -->
+    <!--   🎵 -->
+    <!-- </div> -->
+
+    <audio id="bgMusic" loop>
+      <source src="music.mp3" />
+    </audio>
+
+    <script>
+      const music = document.getElementById("bgMusic");
+      const musicIcon = document.getElementById("musicIcon");
+      let isPlaying = false;
+      let cakeBlown = false;
+
+      function startCelebration() {
+        document.getElementById("startScreen").classList.add("hidden");
+        document.getElementById("mainContent").classList.remove("hidden");
+
+        music.play().catch((e) => console.log("Autoplay prevented"));
+        isPlaying = true;
+
+        sendBalloons();
+      }
+
+      function toggleMusic() {
+        if (isPlaying) {
+          music.pause();
+          musicIcon.textContent = "🔇";
+        } else {
+          music.play();
+          musicIcon.textContent = "🎵";
+        }
+        isPlaying = !isPlaying;
+      }
+
+      function blowCake() {
+        if (cakeBlown) return;
+
+        const cake = document.getElementById("cake");
+        cake.classList.add("lit");
+
+        document.getElementById("tapMessage").classList.add("hidden");
+        document.getElementById("wish").classList.remove("hidden");
+
+        createConfetti();
+        sendBalloons();
+
+        cakeBlown = true;
+      }
+
+      function createConfetti() {
+        const colors = [
+          "#ff6b6b",
+          "#4ecdc4",
+          "#45b7d1",
+          "#f9ca24",
+          "#6c5ce7",
+          "#FFD700",
+        ];
+
+        for (let i = 0; i < 80; i++) {
+          setTimeout(() => {
+            const confetti = document.createElement("div");
+            confetti.className = "confetti";
+            confetti.style.left = Math.random() * 100 + "%";
+            confetti.style.top = "-10px";
+            confetti.style.background =
+              colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDelay = Math.random() * 0.5 + "s";
+            document.body.appendChild(confetti);
+
+            setTimeout(() => confetti.remove(), 3000);
+          }, i * 20);
+        }
+      }
+
+      function sendBalloons() {
+        const balloonEmojis = ["🎈", "🎈", "🎈", "🎈", "🎈", "🎈"];
+
+        balloonEmojis.forEach((emoji, i) => {
+          setTimeout(() => {
+            const balloon = document.createElement("div");
+            balloon.className = "balloon";
+            balloon.textContent = emoji;
+            balloon.style.left = Math.random() * 90 + "%";
+            balloon.style.bottom = "-50px";
+            balloon.style.animationDelay = Math.random() * 0.5 + "s";
+            document.body.appendChild(balloon);
+
+            setTimeout(() => balloon.remove(), 4000);
+          }, i * 300);
+        });
+      }
+    </script>
+  </body>
+</html>
